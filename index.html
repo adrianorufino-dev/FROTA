@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Frota</title>
+<meta name="theme-color" content="#0a3d91">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Frota">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="application-name" content="Frota">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;background:#0a3d91;color:#fff;font:17px/1.5 system-ui,sans-serif;text-align:center;padding:24px;box-sizing:border-box}
+img{width:120px;height:120px;border-radius:26px;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+h1{margin:0;font-size:26px}
+a{display:inline-block;background:#fff;color:#0a3d91;font-weight:700;text-decoration:none;padding:14px 26px;border-radius:10px}
+.dica{max-width:28em;background:rgba(255,255,255,.1);border-radius:12px;padding:14px 18px;color:#dbe6fb;font-size:15px;text-align:left}
+.dica b{color:#fff}.dica p{margin:0 0 6px}.dica p:last-child{margin:0}
+</style>
+</head><body>
+<img src="icone-192.png" alt="">
+<h1>Controle de frota</h1>
+<a id="ir" href="https://script.google.com/macros/s/AKfycbyZyitFA4KjcFeOW4u27rGv7NMViPocjazF6B2GalSt7AGof5Qh_Nwl_sjwY7YuaPat/exec">Abrir o app</a>
+<div class="dica" id="dica">
+ <p><b>Para ter o ícone no celular</b>, adicione esta página à tela inicial:</p>
+ <p><b>iPhone (Safari):</b> toque em Compartilhar (quadrado com seta) &gt; <b>Adicionar à Tela de Início</b>.</p>
+ <p><b>Android (Chrome):</b> toque no menu ⋮ &gt; <b>Adicionar à tela inicial</b>.</p>
+</div>
+<script>
+// Aberta pelo ícone da tela inicial: vai direto para o app.
+// Aberta no navegador: mostra o botão e a dica, para dar tempo de adicionar à tela inicial.
+const doIcone=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches||/[?&]app\b/.test(location.search);
+if(doIcone){document.getElementById('dica').hidden=true;location.replace(document.getElementById('ir').href)}
+</script>
+</body></html>
